@@ -28,7 +28,7 @@ from .safety import check_safety, reply_for, save_alert
 from .voice import MIC, AUDIO, MIC_GAIN, boost
 
 MODEL = os.environ.get("AI_PET_LIVE_MODEL", "gemini-3.8-live")
-VOICE = os.environ.get("AI_PET_LIVE_VOICE", "Kore")
+VOICE = os.environ.get("AI_PET_LIVE_VOICE", "Leda")
 try:
     VOLUME = float(os.environ.get("AI_PET_LIVE_VOLUME", "0.5"))
 except ValueError:
@@ -434,7 +434,9 @@ def run(name=None):
     print("Note: the voice is sent to Google Gemini. A parent should agree first.")
     print("Say goodbye to stop (or press Ctrl+C).")
     try:
-        ok = asyncio.run(main_async(genai.Client(api_key=key), mochi))
+        from google.genai import types
+        client = genai.Client(api_key=key, http_options=types.HttpOptions(api_version="v1beta"))
+        ok = asyncio.run(main_async(client, mochi))
     except KeyboardInterrupt:
         print("\nBye!")
         return True
