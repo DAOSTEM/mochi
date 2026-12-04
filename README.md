@@ -61,10 +61,20 @@ and `AI_PET_LISTEN=0/1`.
 - Packages: `espeak-ng`, `sox`, `vosk` + a Vosk English model in `~/vosk-model` (or `~/vosk-model-small-en-us-0.15`, or set `AI_PET_VOSK`)
 - Audio device defaults to `plughw:1,0` (`AI_PET_AUDIO` to change)
 
+## Better listening with any Gemini key (automatic)
+
+If a Gemini key is set (`GEMINI_API_KEY` or `gemini_api_key` in `api_config.json`),
+Mochi sends each sentence the child says to Gemini and gets the words back. This is
+much more accurate than Vosk, needs no Live API, and works with the normal free key.
+If Gemini cannot be reached, Mochi uses Vosk for that question, so it never goes deaf.
+`AI_PET_STT=vosk` keeps everything offline. Check it with `python3 test_ears.py`.
+The child's voice goes to Google: parents must agree.
+
 ## Talk with Gemini Live (optional, no menu)
 
     export GEMINI_API_KEY=...        # or "gemini_api_key" in api_config.json (never on GitHub)
     python3 test_gemini.py           # 10-second check, plays a hello
+    python3 test_voices.py           # hear 5 voices, then export AI_PET_LIVE_VOICE=Leda
     python3 live_mochi.py            # the child just talks
 
 Gemini listens and talks in one step (much better than Vosk + espeak). Mochi's idea is
@@ -97,6 +107,7 @@ Reboot if it asks you to, then run `python3 check_mic.py` and `python3 main.py`.
 - `ai_pet/teach.py` — teaching, quizzes, growth stages
 - `ai_pet/chat.py` — safety → math → taught facts → cloud AI
 - `ai_pet/safety.py`, `ai_pet/mathlocal.py` — on-device filters
+- `ai_pet/ears.py` — Gemini speech to text (Vosk is the fallback)
 - `ai_pet/live.py` — Gemini Live voice (`live_mochi.py` starts it)
 - `ai_pet/llm.py` — cloud AI call; `ai_pet/voice.py` — speech in/out
 - `ai_pet/learning.py` — math, logic and vocabulary games (English, 中文, Español)

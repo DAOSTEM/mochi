@@ -14,7 +14,8 @@ async def main():
     if not key:
         print("No key. export GEMINI_API_KEY=... first."); return 1
     from google import genai
-    client = genai.Client(api_key=key)
+    from google.genai import types
+    client = genai.Client(api_key=key, http_options=types.HttpOptions(api_version="v1beta"))
     config = {"response_modalities": ["AUDIO"], "output_audio_transcription": {}}
     pcm, said = b"", ""
     print("model:", live.MODEL)
