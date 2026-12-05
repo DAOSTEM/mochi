@@ -41,7 +41,7 @@ def chat(child_id, child):
         low = q.lower().strip(" .!?")
         if low == "":
             continue
-        if low in ("goodbye", "good bye", "stop"):
+        if low in ("goodbye", "good bye", "stop" , "end", "quit"):
             say("Bye for now!")
             return "quit"
         if low in ("bye", "end", "back", "menu"):
